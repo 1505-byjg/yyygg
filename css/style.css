@@ -298,8 +298,12 @@ html.dark .wm::after { color: rgba(230,227,222,.4); }
 
 /* ---------- 9. 物料合集分类 ---------- */
 .mat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-/* 图片功能已关闭，卡片不再渲染封面占位，避免固定高度大块空白 */
+/* 物料封面（有 cover 才渲染，无封面不占位） */
+.mat-cover { width: 100%; height: 132px; overflow: hidden; border-radius: 14px 14px 0 0; background: var(--bg-soft); }
+.mat-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s var(--ease); }
+.mat-card:hover .mat-cover img { transform: scale(1.05); }
 .mat-card .info { padding: 10px 4px; }
+.mat-card:has(.mat-cover) .info { padding: 12px 14px 16px; }
 .mat-card .meta-top { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
 .mat-card .cat { font-size: 12px; color: var(--m-orange-500); }
 .mat-card .src-tag { font-size: 12px; color: #fff; background: var(--m-orange-500); border-radius: 999px; padding: 2px 9px; font-weight: 600; }

@@ -597,8 +597,13 @@
     const linkBtn = hasLink
       ? `<a class="link-btn" href="${esc(m.link)}" target="_blank" rel="noopener noreferrer" title="${esc(m.link)}">🔗 前往 ${esc(host || "外链")} ↗</a>`
       : `<span class="link-btn disabled" title="管理员未提供外链">🔗 无外链</span>`;
+    const cover = (m.cover || "").trim();
+    const coverHtml = cover
+      ? `<div class="mat-cover"><img src="${esc(cover)}" alt="${esc(m.title)}封面" loading="lazy" onerror="this.closest('.mat-cover').style.display='none'" /></div>`
+      : "";
     return `
       <div class="mat-card card reveal" id="mat-${esc(m.id)}">
+        ${coverHtml}
         <div class="info">
           <div class="meta-top">
             <span class="cat">${esc(m.cat)}</span>
